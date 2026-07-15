@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { Star, Shield, Send, CheckCircle, AlertCircle } from "lucide-react";
+import { motion } from "motion/react";
+import { Star, Shield, Send, CheckCircle, AlertCircle, Sparkles, MessageCircle, ShieldCheck } from "lucide-react";
 import { BLUE, GREEN, PURPLE, AMBER, ThemeProps, feedbackData } from "@/app/data/constants";
 
 export function FeedbackPage({ theme }: { theme: ThemeProps }) {
@@ -64,7 +65,7 @@ export function FeedbackPage({ theme }: { theme: ThemeProps }) {
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6">
         
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4 border shadow-sm"
             style={{ color: BLUE, background: theme.dark ? "rgba(37,99,235,0.1)" : "#EFF6FF", borderColor: theme.dark ? "rgba(37,99,235,0.2)" : "#DBEAFE" }}>
             <Star size={14} fill="currentColor" />
@@ -76,13 +77,28 @@ export function FeedbackPage({ theme }: { theme: ThemeProps }) {
           <p className="text-base sm:text-lg" style={{ color: theme.textMuted }}>
             Kirimkan pengaduan, masukan, atau testimoni terkait program makan bergizi gratis di sekolah anak Anda.
           </p>
-        </div>
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            {[
+              { icon: ShieldCheck, label: "Privasi aman", color: GREEN },
+              { icon: MessageCircle, label: "Respon cepat", color: BLUE },
+              { icon: Sparkles, label: "AI bantu", color: PURPLE },
+            ].map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <motion.div key={idx} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: idx * 0.1 }} className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold border" style={{ color: item.color, background: theme.dark ? "rgba(15,23,42,0.7)" : "#F8FAFC", borderColor: theme.borderColor }}>
+                  <Icon size={15} />
+                  {item.label}
+                </motion.div>
+              );
+            })}
+          </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           
           {/* Form Section */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border p-6 sm:p-8 shadow-lg sticky top-24" style={{ background: theme.cardBg, borderColor: theme.borderColor }}>
+            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.55 }} className="rounded-2xl border p-6 sm:p-8 shadow-lg sticky top-24" style={{ background: theme.cardBg, borderColor: theme.borderColor }}>
               <h2 className="text-xl font-bold mb-6" style={{ color: theme.textMain }}>Tulis Ulasan Anda</h2>
               
               {isSuccess ? (
@@ -134,8 +150,10 @@ export function FeedbackPage({ theme }: { theme: ThemeProps }) {
                     <label className="block text-sm font-semibold mb-2" style={{ color: theme.textMain }}>Penilaian Anda</label>
                     <div className="flex gap-1">
                       {[1, 2, 3, 4, 5].map((star) => (
-                        <button
+                        <motion.button
                           key={star}
+                          whileHover={{ scale: 1.15, rotate: -6 }}
+                          whileTap={{ scale: 0.95 }}
                           type="button"
                           onMouseEnter={() => setHoverRating(star)}
                           onMouseLeave={() => setHoverRating(0)}
@@ -148,7 +166,7 @@ export function FeedbackPage({ theme }: { theme: ThemeProps }) {
                             color={(hoverRating || rating) >= star ? AMBER : theme.textMuted} 
                             style={{ opacity: (hoverRating || rating) >= star ? 1 : 0.3 }}
                           />
-                        </button>
+                        </motion.button>
                       ))}
                     </div>
                   </div>
@@ -174,7 +192,7 @@ export function FeedbackPage({ theme }: { theme: ThemeProps }) {
                   </button>
                 </form>
               )}
-            </div>
+            </motion.div>
           </div>
 
           {/* List Section */}
@@ -188,7 +206,7 @@ export function FeedbackPage({ theme }: { theme: ThemeProps }) {
             
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
               {feedbacks.map((fb, i) => (
-                <div key={i} className="rounded-2xl border p-5 sm:p-6 transition-all hover:shadow-md animate-in fade-in slide-in-from-bottom-4"
+                <motion.div key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} whileHover={{ y: -4, scale: 1.01 }} transition={{ duration: 0.35, delay: i * 0.07 }} className="rounded-2xl border p-5 sm:p-6 transition-all hover:shadow-md animate-in fade-in slide-in-from-bottom-4"
                   style={{ background: theme.cardBg, borderColor: theme.borderColor, animationDelay: `${i * 100}ms` }}>
                   <div className="flex items-start gap-4 mb-4">
                     <img src={fb.foto} alt={fb.nama} className="w-12 h-12 rounded-full object-cover border-2 shadow-sm" style={{ borderColor: theme.bg }} loading="lazy" referrerPolicy="no-referrer" />
@@ -218,7 +236,7 @@ export function FeedbackPage({ theme }: { theme: ThemeProps }) {
                       <p className="text-xs leading-relaxed" style={{ color: theme.textMain }}>{fb.balasan}</p>
                     </div>
                   )}
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>

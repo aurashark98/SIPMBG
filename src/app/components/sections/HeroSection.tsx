@@ -1,5 +1,6 @@
 import { BLUE, GREEN, AMBER, PURPLE, SLATE, ThemeProps } from "@/app/data/constants";
-import { AlertTriangle } from "lucide-react";
+import { motion } from "motion/react";
+import { AlertTriangle, ShieldCheck, Sparkles, Cpu } from "lucide-react";
 
 export function HeroSection({ theme }: { theme: ThemeProps }) {
   const scrollToStats = () => {
@@ -51,6 +52,22 @@ export function HeroSection({ theme }: { theme: ThemeProps }) {
                 style={{ background: "rgba(255,255,255,0.12)", color: "white", border: "1.5px solid rgba(255,255,255,0.25)" }}>
                 Pelajari Sistem
               </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 mt-6">
+              {[
+                { icon: ShieldCheck, label: "Privasi aman", color: "text-emerald-200" },
+                { icon: Sparkles, label: "Visual live", color: "text-cyan-200" },
+                { icon: Cpu, label: "AI real-time", color: "text-violet-200" },
+              ].map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.2 + i * 0.08 }} className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
+                    <Icon size={14} className={item.color} />
+                    {item.label}
+                  </motion.div>
+                );
+              })}
             </div>
 
             {/* Trust indicators */}

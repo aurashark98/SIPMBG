@@ -1,6 +1,7 @@
 import { Bell, Sun, Moon, Menu, X as CloseX } from "lucide-react";
 import { NAV_LINKS, notifications, BLUE, RED, AMBER, GREEN, PURPLE, SLATE, ThemeProps } from "@/app/data/constants";
 import { useClickOutside } from "@/app/hooks/useClickOutside";
+import { SPPGLogo } from "@/app/components/figma/SPPGLogo";
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router";
 
@@ -84,10 +85,7 @@ export function Navbar({ theme, activeNav, setActiveNav, dark, setDark }: Navbar
         <div className="px-5 sm:px-6 flex items-center justify-between h-16 gap-4 sm:gap-8">
         {/* Logo */}
         <div className="flex items-center gap-2.5 flex-shrink-0 cursor-pointer hover:opacity-80 transition-opacity" onClick={handleLogoClick}>
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center font-black text-white text-sm shadow-md"
-            style={{ background: `linear-gradient(135deg, ${BLUE} 0%, #1D4ED8 100%)` }}>
-            S
-          </div>
+          <SPPGLogo size={36} />
           <div>
             <div className="font-bold text-sm leading-tight cursor-pointer" style={{ color: theme.textMain }}>SIPMBG</div>
             <div className="text-xs leading-tight cursor-pointer" style={{ color: theme.textMuted }}>MBG Platform</div>

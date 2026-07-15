@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
-import { User, Shield, Bell, Settings, LogOut, ChevronRight, Check, Smartphone } from "lucide-react";
+import { useNavigate } from "react-router";
+import { motion } from "motion/react";
+import { User, Shield, Bell, Settings, LogOut, ChevronRight, Check, Smartphone, Sparkles, BadgeCheck, BellRing, SlidersHorizontal } from "lucide-react";
 import { BLUE, GREEN, PURPLE, RED, ThemeProps } from "@/app/data/constants";
 
 export function AccountPage({ theme }: { theme: ThemeProps }) {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("profile");
   const [isSaving, setIsSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -35,15 +38,45 @@ export function AccountPage({ theme }: { theme: ThemeProps }) {
     { id: "preferences", label: "Preferensi", icon: Settings },
   ];
 
+  const quickInfo = [
+    { icon: BadgeCheck, label: "Aman", color: GREEN },
+    { icon: BellRing, label: "Realtime", color: BLUE },
+    { icon: SlidersHorizontal, label: "Kustom", color: PURPLE },
+  ];
+
   return (
     <main id="main-content" className="min-h-screen py-24 sm:py-32 animate-in fade-in duration-500" style={{ background: theme.bg }}>
       <div className="max-w-screen-lg mx-auto px-4 sm:px-6">
         
         {/* Header */}
-        <div className="mb-10">
-          <h1 className="text-3xl sm:text-4xl font-extrabold mb-2" style={{ color: theme.textMain }}>Pengaturan Akun</h1>
-          <p className="text-sm sm:text-base" style={{ color: theme.textMuted }}>Kelola informasi profil, keamanan, dan preferensi Anda.</p>
-        </div>
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-3 border" style={{ color: BLUE, background: theme.dark ? "rgba(37,99,235,0.12)" : "#EFF6FF", borderColor: theme.borderColor }}>
+              <Sparkles size={14} />
+              Pengaturan & Keamanan
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold mb-2" style={{ color: theme.textMain }}>Pengaturan Akun</h1>
+            <p className="text-sm sm:text-base" style={{ color: theme.textMuted }}>Kelola informasi profil, keamanan, dan preferensi Anda.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {quickInfo.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.4, delay: idx * 0.08 }}
+                  className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold border"
+                  style={{ color: item.color, background: theme.dark ? "rgba(15,23,42,0.7)" : "#F8FAFC", borderColor: theme.borderColor }}
+                >
+                  <Icon size={15} />
+                  {item.label}
+                </motion.div>
+              );
+            })}
+          </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           
@@ -55,8 +88,10 @@ export function AccountPage({ theme }: { theme: ThemeProps }) {
                   const Icon = item.icon;
                   const isActive = activeTab === item.id;
                   return (
-                    <button 
+                    <motion.button 
                       key={item.id}
+                      whileHover={{ scale: 1.01, x: 2 }}
+                      whileTap={{ scale: 0.98 }}
                       onClick={() => setActiveTab(item.id)}
                       className="flex items-center justify-between w-full px-4 py-3 rounded-xl text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 hover:opacity-80 cursor-pointer"
                       style={{ 
@@ -68,12 +103,17 @@ export function AccountPage({ theme }: { theme: ThemeProps }) {
                         {item.label}
                       </div>
                       {isActive && <ChevronRight size={16} />}
-                    </button>
+                    </motion.button>
                   );
                 })}
                 <div className="pt-4 mt-2 border-t" style={{ borderColor: theme.borderColor }}>
                   <button className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm font-semibold transition-colors hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 cursor-pointer"
-                    style={{ color: RED }}>
+                    style={{ color: RED }}
+                    onClick={() => {
+                      // Clear local token and redirect to login
+                      try { localStorage.removeItem('sipmbg_token'); } catch {};
+                      navigate('/login');
+                    }}>
                     <LogOut size={18} />
                     Keluar Sistem
                   </button>
